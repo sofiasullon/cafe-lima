@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto | Café Lima</title>
+  <!-- Fuente del sitio -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- CSS propio del sitio -->
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <!-- ===== CABECERA Y MENÚ (iguales en todas las páginas) ===== -->
+  <header class="sitio-cabecera">
+    <div class="sitio-contenedor">
+      <a href="index.html" class="sitio-logo">Café <span>Lima</span></a>
+      <nav class="sitio-menu">
+        <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="carta.html">Carta</a></li>
+        <li><a href="contacto.html" class="activo">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="sitio-seccion">
+      <div class="sitio-contenedor">
+        <div class="sitio-intro">
+          <h1>Contáctanos</h1>
+          <p>¿Quieres reservar una cata o hacer un pedido para tu oficina? Escríbenos.</p>
+        </div>
+        <!-- Al enviar, SweetAlert2 muestra la confirmación (ver js/main.js) -->
+        <form id="form-contacto" class="sitio-formulario" novalidate>
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" placeholder="Tu nombre">
+          <label for="correo">Correo</label>
+          <input type="email" id="correo" placeholder="tucorreo@ejemplo.com">
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" rows="5" placeholder="Cuéntanos qué necesitas"></textarea>
+          <button type="submit" class="sitio-boton">Enviar mensaje</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== PIE (igual en todas las páginas) ===== -->
+  <footer class="sitio-pie">
+    <p>&copy; 2026 Café Lima — Proyecto académico PA4, Diseño y Desarrollo Web (ISIL)</p>
+    <p>Av. Larco 123, Miraflores, Lima · hola@cafelima.pe</p>
+  </footer>
+
+  <!-- 1° jQuery (siempre antes que cualquier plugin) -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- 2° Plugin SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <!-- 3° JS propio -->
+  <script src="js/main.js"></script>
+</body>
+</html>
