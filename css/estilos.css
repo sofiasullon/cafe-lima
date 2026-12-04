@@ -1,0 +1,181 @@
+/* ==========================================================
+   estilos.css — CSS propio del sitio "Café Lima"
+   Se usa en TODAS las páginas. Las clases propias llevan el
+   prefijo "sitio-" para no chocar con las de Bootstrap
+   (.container, .row, .card, .btn, .table).
+   ========================================================== */
+
+/* ---------- Variables y base ---------- */
+:root {
+  --cafe-oscuro: #3b2418;
+  --cafe-medio: #8a5a3b;
+  --crema: #f7efe6;
+  --acento: #d98e3f;
+  --texto: #2b211b;
+  --fuente: "Poppins", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--fuente);
+  color: var(--texto);
+  background: var(--crema);
+  line-height: 1.6;
+}
+
+img { max-width: 100%; display: block; }
+
+h1, h2, h3 { font-family: var(--fuente); color: var(--cafe-oscuro); }
+
+/* ---------- Contenedor propio ---------- */
+.sitio-contenedor {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ---------- Cabecera y menú (igual en todas las páginas) ---------- */
+.sitio-cabecera {
+  background: var(--cafe-oscuro);
+  color: var(--crema);
+  padding: 14px 0;
+}
+
+.sitio-cabecera .sitio-contenedor {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sitio-logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--crema);
+  text-decoration: none;
+}
+
+.sitio-logo span { color: var(--acento); }
+
+.sitio-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.sitio-menu a {
+  color: var(--crema);
+  text-decoration: none;
+  font-weight: 500;
+  padding-bottom: 3px;
+  border-bottom: 2px solid transparent;
+}
+
+.sitio-menu a:hover,
+.sitio-menu a.activo {
+  border-bottom-color: var(--acento);
+  color: var(--crema);
+}
+
+/* ---------- Secciones ---------- */
+.sitio-seccion { padding: 50px 0; }
+
+.sitio-seccion h2 { font-size: 1.9rem; margin-top: 0; }
+
+.sitio-intro {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 30px;
+}
+
+/* ---------- Slider (bxSlider) ---------- */
+.sitio-slider-caja { max-width: 1100px; margin: 30px auto 0; }
+
+.bx-wrapper { border: none !important; box-shadow: none !important; background: transparent !important; }
+
+/* ---------- Bloques destacados (portada) ---------- */
+.sitio-destacados {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.sitio-destacado {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .08);
+}
+
+.sitio-destacado div { padding: 16px 20px; }
+
+/* ---------- Nosotros ---------- */
+.sitio-dos-columnas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+/* ---------- Botón propio ---------- */
+.sitio-boton {
+  display: inline-block;
+  background: var(--acento);
+  color: #fff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 25px;
+  font-family: var(--fuente);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.sitio-boton:hover { background: var(--cafe-medio); }
+
+/* ---------- Formulario de contacto ---------- */
+.sitio-formulario {
+  max-width: 560px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 28px;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .08);
+}
+
+.sitio-formulario label { display: block; font-weight: 600; margin-top: 14px; }
+
+.sitio-formulario input,
+.sitio-formulario textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border: 1px solid #ccb8a6;
+  border-radius: 8px;
+  font-family: var(--fuente);
+}
+
+.sitio-formulario .sitio-boton { margin-top: 20px; }
+
+/* ---------- Pie (igual en todas las páginas) ---------- */
+.sitio-pie {
+  background: var(--cafe-oscuro);
+  color: var(--crema);
+  text-align: center;
+  padding: 24px 0;
+  font-size: .9rem;
+}
+
+.sitio-pie p { margin: 4px 0; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .sitio-dos-columnas { grid-template-columns: 1fr; }
+  .sitio-cabecera .sitio-contenedor { flex-direction: column; }
+}
