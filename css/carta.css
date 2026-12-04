@@ -1,0 +1,50 @@
+/* ==========================================================
+   carta.css — Ajustes SOLO para carta.html (página con Bootstrap)
+   Se carga DESPUÉS de bootstrap.min.css y estilos.css para
+   corregir lo que Bootstrap cambia: fuente, enlaces y títulos,
+   y así la cabecera, el menú y el pie se ven igual que en el
+   resto del sitio.
+   ========================================================== */
+
+/* Bootstrap cambia la fuente del body: volvemos a la nuestra */
+body {
+  font-family: var(--fuente);
+  background: var(--crema);
+  color: var(--texto);
+}
+
+/* Bootstrap subraya y pinta de azul los enlaces: restauramos el menú */
+.sitio-menu a { text-decoration: none; color: var(--crema); }
+
+/* Bootstrap agrega margen y padding a las listas (ul) */
+.sitio-menu ul { margin-bottom: 0; padding-left: 0; }
+
+/* Bootstrap cambia peso y tamaño de títulos */
+h1, h2, h3, h5 { font-family: var(--fuente); color: var(--cafe-oscuro); font-weight: 700; }
+
+/* El logo no debe tomar el color azul de los enlaces */
+.sitio-logo, .sitio-logo:hover { color: var(--crema); text-decoration: none; }
+
+/* Botón principal de Bootstrap con los colores del sitio */
+.btn-primary {
+  --bs-btn-bg: var(--acento);
+  --bs-btn-border-color: var(--acento);
+  --bs-btn-hover-bg: var(--cafe-medio);
+  --bs-btn-hover-border-color: var(--cafe-medio);
+  --bs-btn-active-bg: var(--cafe-oscuro);
+  --bs-btn-disabled-bg: var(--acento);
+  --bs-btn-disabled-border-color: var(--acento);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--cafe-medio);
+  --bs-btn-border-color: var(--cafe-medio);
+  --bs-btn-hover-bg: var(--cafe-medio);
+  --bs-btn-hover-border-color: var(--cafe-medio);
+  --bs-btn-active-bg: var(--cafe-oscuro);
+}
+
+/* Las cards de la carta con esquinas y sombra como el resto del sitio */
+.carta-producto { border: none; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 14px rgba(0, 0, 0, .08); }
+
+.carta-producto img { height: 200px; object-fit: cover; }
