@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio | Café Lima</title>
+  <!-- Fuente del sitio -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- CSS propio del sitio -->
+  <link rel="stylesheet" href="css/estilos.css">
+  <!-- CSS del plugin bxSlider -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bxslider@4.2.17/dist/jquery.bxslider.min.css">
+</head>
+<body>
+  <!-- ===== CABECERA Y MENÚ (iguales en todas las páginas) ===== -->
+  <header class="sitio-cabecera">
+    <div class="sitio-contenedor">
+      <a href="index.html" class="sitio-logo">Café <span>Lima</span></a>
+      <nav class="sitio-menu">
+        <ul>
+        <li><a href="index.html" class="activo">Inicio</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="carta.html">Carta</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== SLIDER con el plugin bxSlider ===== -->
+    <div class="sitio-slider-caja">
+      <div class="sitio-slider">
+        <div><img src="img/slide-1.jpg" alt="Granos de café de altura" title="Café peruano de altura"></div>
+        <div><img src="img/slide-2.jpg" alt="Tostado artesanal" title="Tostamos cada semana"></div>
+        <div><img src="img/slide-3.jpg" alt="Baristas en Lima" title="Baristas apasionados"></div>
+      </div>
+    </div>
+
+    <!-- ===== DESTACADOS ===== -->
+    <section class="sitio-seccion">
+      <div class="sitio-contenedor">
+        <div class="sitio-intro">
+          <h1>Café de especialidad en el corazón de Lima</h1>
+          <p>Trabajamos con productores de Cajamarca, Junín y Cusco para llevar a tu taza lo mejor del café peruano.</p>
+        </div>
+        <div class="sitio-destacados">
+          <article class="sitio-destacado">
+            <img src="img/espresso.jpg" alt="Espresso">
+            <div><h3>Espresso intenso</h3><p>Notas de cacao y panela, extraído en 28 segundos.</p></div>
+          </article>
+          <article class="sitio-destacado">
+            <img src="img/v60.jpg" alt="Método V60">
+            <div><h3>Métodos filtrados</h3><p>V60, Chemex y prensa francesa para resaltar cada origen.</p></div>
+          </article>
+          <article class="sitio-destacado">
+            <img src="img/postre.jpg" alt="Postres">
+            <div><h3>Postres caseros</h3><p>Alfajores, pie de limón y torta de chocolate hechos aquí.</p></div>
+          </article>
+        </div>
+        <p style="text-align:center;margin-top:30px"><a href="carta.html" class="sitio-boton">Ver la carta</a></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== PIE (igual en todas las páginas) ===== -->
+  <footer class="sitio-pie">
+    <p>&copy; 2026 Café Lima — Proyecto académico PA4, Diseño y Desarrollo Web (ISIL)</p>
+    <p>Av. Larco 123, Miraflores, Lima · hola@cafelima.pe</p>
+  </footer>
+
+  <!-- 1° jQuery (siempre antes que cualquier plugin) -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- 2° Plugin bxSlider -->
+  <script src="https://cdn.jsdelivr.net/npm/bxslider@4.2.17/dist/jquery.bxslider.min.js"></script>
+  <!-- 3° JS propio: activa el plugin dentro de $(document).ready() -->
+  <script src="js/main.js"></script>
+</body>
+</html>
