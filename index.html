@@ -2,79 +2,236 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Inicio | Café Lima</title>
-  <!-- Fuente del sitio -->
+  <meta name="description" content="Cafetería y tostaduría de café peruano en Miraflores, Lima.">
+  <link rel="icon" href="img/sello.svg" type="image/svg+xml">
+  <!-- Fuentes: esténcil para títulos y Libre Franklin para el texto -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- CSS propio del sitio -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;800&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- 1. Bootstrap 5.3 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- 2. CSS propio (siempre después de Bootstrap) -->
   <link rel="stylesheet" href="css/estilos.css">
-  <!-- CSS del plugin bxSlider -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bxslider@4.2.17/dist/jquery.bxslider.min.css">
 </head>
 <body>
-  <!-- ===== CABECERA Y MENÚ (iguales en todas las páginas) ===== -->
-  <header class="sitio-cabecera">
-    <div class="sitio-contenedor">
-      <a href="index.html" class="sitio-logo">Café <span>Lima</span></a>
-      <nav class="sitio-menu">
-        <ul>
-        <li><a href="index.html" class="activo">Inicio</a></li>
-        <li><a href="nosotros.html">Nosotros</a></li>
-        <li><a href="carta.html">Carta</a></li>
-        <li><a href="contacto.html">Contacto</a></li>
+  <!-- ===== NAVBAR responsive (igual en todas las páginas) ===== -->
+  <nav class="navbar navbar-expand-lg cl-nav sticky-top" aria-label="Menú principal">
+    <div class="container">
+      <a class="navbar-brand cl-marca" href="index.html">
+        <img src="img/sello.svg" alt="" width="42" height="42">Café Lima
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+              aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+          <li class="nav-item"><a class="nav-link" href="carta.html">Carta</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
         </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <!-- ===== SLIDER con el plugin bxSlider ===== -->
-    <div class="sitio-slider-caja">
-      <div class="sitio-slider">
-        <div><img src="img/slide-1.jpg" alt="Granos de café de altura" title="Café peruano de altura"></div>
-        <div><img src="img/slide-2.jpg" alt="Tostado artesanal" title="Tostamos cada semana"></div>
-        <div><img src="img/slide-3.jpg" alt="Baristas en Lima" title="Baristas apasionados"></div>
+        <a class="btn btn-cl ms-lg-3 mt-2 mt-lg-0" href="contacto.html#reserva">Reservar una cata</a>
       </div>
     </div>
+  </nav>
 
-    <!-- ===== DESTACADOS ===== -->
-    <section class="sitio-seccion">
-      <div class="sitio-contenedor">
-        <div class="sitio-intro">
-          <h1>Café de especialidad en el corazón de Lima</h1>
-          <p>Trabajamos con productores de Cajamarca, Junín y Cusco para llevar a tu taza lo mejor del café peruano.</p>
+  <main>
+    <!-- ===== PORTADA con slider (plugin jQuery bxSlider, activado en js/slider.js) ===== -->
+    <header class="cl-portada">
+      <div class="cl-slider">
+        <figure class="cl-slide m-0">
+          <img src="https://images.unsplash.com/photo-1677123617592-5c30e34f40e9?auto=format&fit=crop&w=1600&q=70&h=700" alt="Cerezas maduras en la planta de café">
+          <figcaption>
+            <div class="container">
+              <span class="cl-estencil">Cosecha a mano</span>
+              <p>En Cajamarca solo se recogen las cerezas rojas. Las verdes se quedan en la planta una semana más.</p>
+            </div>
+          </figcaption>
+        </figure>
+        <figure class="cl-slide m-0">
+          <img src="https://images.unsplash.com/photo-1773118360501-00f979fd9322?auto=format&fit=crop&w=1600&q=70&h=700" alt="Granos recién tostados girando en la tostadora">
+          <figcaption>
+            <div class="container">
+              <span class="cl-estencil">Tostamos los martes</span>
+              <p>Lotes de 12 kilos en Miraflores. Lo que tomas hoy salió de la tostadora hace menos de tres semanas.</p>
+            </div>
+          </figcaption>
+        </figure>
+        <figure class="cl-slide m-0">
+          <img src="https://images.unsplash.com/photo-1544421604-029b2ff95af1?auto=format&fit=crop&w=1600&q=70&h=700" alt="Barista preparando café filtrado en V60">
+          <figcaption>
+            <div class="container">
+              <span class="cl-estencil">Tu taza, a mano</span>
+              <p>Espresso, V60, Chemex o prensa francesa. Te recomendamos el método según el origen que elijas.</p>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <!-- ===== PRESENTACIÓN ===== -->
+    <section class="cl-seccion">
+      <div class="container">
+        <div class="row align-items-end g-4">
+          <div class="col-12 col-lg-7">
+            <h1>Café peruano, tostado en Lima</h1>
+          </div>
+          <div class="col-12 col-lg-5">
+            <p class="cl-bajada mb-3">Somos una cafetería y tostaduría pequeña en Miraflores. Compramos directo a tres cooperativas y servimos su café sin mezclas que escondan el origen.</p>
+            <a class="btn btn-cl me-2 mb-2" href="carta.html">Ver la carta</a>
+            <a class="btn btn-cl-linea mb-2" href="nosotros.html">Conocer el proceso</a>
+          </div>
         </div>
-        <div class="sitio-destacados">
-          <article class="sitio-destacado">
-            <img src="img/espresso.jpg" alt="Espresso">
-            <div><h3>Espresso intenso</h3><p>Notas de cacao y panela, extraído en 28 segundos.</p></div>
-          </article>
-          <article class="sitio-destacado">
-            <img src="img/v60.jpg" alt="Método V60">
-            <div><h3>Métodos filtrados</h3><p>V60, Chemex y prensa francesa para resaltar cada origen.</p></div>
-          </article>
-          <article class="sitio-destacado">
-            <img src="img/postre.jpg" alt="Postres">
-            <div><h3>Postres caseros</h3><p>Alfajores, pie de limón y torta de chocolate hechos aquí.</p></div>
-          </article>
+      </div>
+    </section>
+
+    <!-- ===== ORÍGENES: tres sellos como los de un saco de exportación ===== -->
+    <section class="cl-seccion cl-seccion--papel" aria-labelledby="t-origenes">
+      <div class="container">
+        <hr class="cl-regla">
+        <div class="row mb-4">
+          <div class="col-12 col-md-8">
+            <h2 id="t-origenes">De dónde viene tu café</h2>
+            <p class="mb-0">Cada bolsa lleva la finca, la altura y el proceso. Estos son los tres orígenes de la temporada 2026.</p>
+          </div>
         </div>
-        <p style="text-align:center;margin-top:30px"><a href="carta.html" class="sitio-boton">Ver la carta</a></p>
+        <div class="row g-4">
+          <div class="col-12 col-md-4">
+            <article class="cl-estampa">
+              <h3>Cajamarca</h3>
+              <p class="mb-0">Cooperativa Sol y Café, Jaén.</p>
+              <dl>
+                <dt>Altura</dt><dd>1 750 m s. n. m.</dd>
+                <dt>Proceso</dt><dd>Lavado</dd>
+                <dt>En taza</dt><dd>Panela, mandarina</dd>
+              </dl>
+            </article>
+          </div>
+          <div class="col-12 col-md-4">
+            <article class="cl-estampa cl-estampa--girada">
+              <h3>Junín</h3>
+              <p class="mb-0">Familia Huamán, Pichanaqui.</p>
+              <dl>
+                <dt>Altura</dt><dd>1 600 m s. n. m.</dd>
+                <dt>Proceso</dt><dd>Honey</dd>
+                <dt>En taza</dt><dd>Cacao, ciruela</dd>
+              </dl>
+            </article>
+          </div>
+          <div class="col-12 col-md-4">
+            <article class="cl-estampa">
+              <h3>Cusco</h3>
+              <p class="mb-0">Cooperativa Huadquiña, La Convención.</p>
+              <dl>
+                <dt>Altura</dt><dd>1 900 m s. n. m.</dd>
+                <dt>Proceso</dt><dd>Natural</dd>
+                <dt>En taza</dt><dd>Frutos rojos, miel</dd>
+              </dl>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DESTACADOS (cards de Bootstrap en cuadrícula) ===== -->
+    <section class="cl-seccion" aria-labelledby="t-barra">
+      <div class="container">
+        <h2 id="t-barra">Esta semana en la barra</h2>
+        <div class="row g-4">
+          <div class="col-12 col-lg-6">
+            <article class="card cl-card-ancha h-100">
+              <div class="row g-0 h-100">
+                <div class="col-12 col-sm-6">
+                  <img src="https://images.unsplash.com/photo-1620051524446-5160985790e1?auto=format&fit=crop&w=700&q=70" class="card-img-top h-100" alt="Café filtrado en V60 sobre la barra">
+                </div>
+                <div class="col-12 col-sm-6">
+                  <div class="card-body p-4">
+                    <span class="badge cl-badge mb-2">Nuevo lote</span>
+                    <h3 class="card-title">V60 de Cusco</h3>
+                    <p class="card-text">Proceso natural de La Convención. Sale dulce y frutal, sin necesidad de azúcar.</p>
+                    <p class="cl-precio mb-0">S/ 14.00</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="card h-100">
+              <img src="https://images.unsplash.com/photo-1514066558159-fc8c737ef259?auto=format&fit=crop&w=600&q=70" class="card-img-top" alt="Latte frío con hielo">
+              <div class="card-body">
+                <h3 class="card-title">Latte frío</h3>
+                <p class="card-text">Doble espresso de Junín con leche fría. Para las tardes de verano.</p>
+                <p class="cl-precio mb-0">S/ 13.00</p>
+              </div>
+            </article>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="card h-100">
+              <img src="https://images.unsplash.com/photo-1792859443875-f11a28d17d24?auto=format&fit=crop&w=600&q=70" class="card-img-top" alt="Tres alfajores de manjar blanco">
+              <div class="card-body">
+                <h3 class="card-title">Alfajores</h3>
+                <p class="card-text">Masa de maicena y manjar blanco hecho aquí cada mañana.</p>
+                <p class="cl-precio mb-0">S/ 6.00</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== LLAMADO A RESERVAR ===== -->
+    <section class="cl-seccion cl-seccion--hoja">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-12 col-md-8">
+            <h2 class="mb-2">Catas abiertas los sábados</h2>
+            <p class="mb-0">Probamos los tres orígenes lado a lado y te enseñamos a reconocer sus diferencias. Grupos de 8 personas, 11:00 a. m.</p>
+          </div>
+          <div class="col-12 col-md-4 text-md-end">
+            <a class="btn btn-light btn-lg" href="contacto.html#reserva">Reservar mi lugar</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- ===== PIE (igual en todas las páginas) ===== -->
-  <footer class="sitio-pie">
-    <p>&copy; 2026 Café Lima — Proyecto académico PA4, Diseño y Desarrollo Web (ISIL)</p>
-    <p>Av. Larco 123, Miraflores, Lima · hola@cafelima.pe</p>
+  <!-- ===== PIE DE PÁGINA (igual en todas las páginas) ===== -->
+  <footer class="cl-pie">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-md-5">
+          <p class="cl-marca mb-2">Café Lima</p>
+          <p class="mb-0">Tostamos café peruano de Cajamarca, Junín y Cusco en pequeños lotes, cada martes, en Miraflores.</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h4>Visítanos</h4>
+          <ul>
+            <li>Calle Bolognesi 431, Miraflores</li>
+            <li>Lunes a sábado, 7:30 a 20:00</li>
+            <li>Domingo, 8:30 a 14:00</li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4">
+          <h4>Escríbenos</h4>
+          <ul>
+            <li><a href="mailto:hola@cafelima.pe">hola@cafelima.pe</a></li>
+            <li><a href="https://wa.me/51987654321">WhatsApp 987 654 321</a></li>
+            <li><a href="contacto.html">Formulario de contacto</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="my-4" style="border-color: rgba(242,242,238,.25); opacity: 1;">
+      <small>Proyecto académico de Sofía Sullón Quispe para Diseño y Desarrollo Web, ISIL 2026. Fotos de Unsplash.</small>
+    </div>
   </footer>
 
-  <!-- 1° jQuery (siempre antes que cualquier plugin) -->
+  <!-- ===== SCRIPTS ===== -->
+  <!-- 1. jQuery: se carga una sola vez y antes que cualquier plugin -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <!-- 2° Plugin bxSlider -->
-  <script src="https://cdn.jsdelivr.net/npm/bxslider@4.2.17/dist/jquery.bxslider.min.js"></script>
-  <!-- 3° JS propio: activa el plugin dentro de $(document).ready() -->
-  <script src="js/main.js"></script>
+  <!-- 2. JS de Bootstrap (navbar, tabs, modal, acordeón) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
