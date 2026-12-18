@@ -374,3 +374,10 @@ h4, h5 {
 @media (prefers-reduced-motion: reduce) {
   .cl-galeria img { transition: none; }
 }
+
+/* ---------- 15. Ajustes después de probar en celular ---------- */
+/* Los botones del acordeón heredaban la fuente esténcil del h3 */
+.accordion-button { font-family: var(--cl-texto); font-size: 1.05rem; letter-spacing: 0; line-height: 1.4; }
+
+/* Evita el scroll horizontal en pantallas pequeñas */
+body { overflow-x: hidden; }
