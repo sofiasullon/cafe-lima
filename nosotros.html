@@ -2,66 +2,168 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nosotros | Café Lima</title>
-  <!-- Fuente del sitio -->
+  <meta name="description" content="La historia de Café Lima y el recorrido del grano a la taza.">
+  <link rel="icon" href="img/sello.svg" type="image/svg+xml">
+  <!-- Fuentes: esténcil para títulos y Libre Franklin para el texto -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- CSS propio del sitio -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;800&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- 1. Bootstrap 5.3 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- 2. CSS propio (siempre después de Bootstrap) -->
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-  <!-- ===== CABECERA Y MENÚ (iguales en todas las páginas) ===== -->
-  <header class="sitio-cabecera">
-    <div class="sitio-contenedor">
-      <a href="index.html" class="sitio-logo">Café <span>Lima</span></a>
-      <nav class="sitio-menu">
-        <ul>
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="nosotros.html" class="activo">Nosotros</a></li>
-        <li><a href="carta.html">Carta</a></li>
-        <li><a href="contacto.html">Contacto</a></li>
+  <!-- ===== NAVBAR responsive (igual en todas las páginas) ===== -->
+  <nav class="navbar navbar-expand-lg cl-nav sticky-top" aria-label="Menú principal">
+    <div class="container">
+      <a class="navbar-brand cl-marca" href="index.html">
+        <img src="img/sello.svg" alt="" width="42" height="42">Café Lima
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+              aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="nosotros.html">Nosotros</a></li>
+          <li class="nav-item"><a class="nav-link" href="carta.html">Carta</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
         </ul>
-      </nav>
+        <a class="btn btn-cl ms-lg-3 mt-2 mt-lg-0" href="contacto.html#reserva">Reservar una cata</a>
+      </div>
     </div>
-  </header>
+  </nav>
 
   <main>
-    <section class="sitio-seccion">
-      <div class="sitio-contenedor sitio-dos-columnas">
-        <div>
-          <h1>Nuestra historia</h1>
-          <p>Café Lima nació en 2020 con una idea simple: que en la ciudad se pueda tomar el mismo café que se exporta a las mejores cafeterías del mundo.</p>
-          <p>Compramos directamente a cooperativas de pequeños productores, pagamos un precio justo y tostamos en pequeños lotes para cuidar el sabor de cada origen.</p>
+    <header class="cl-cabecera-pagina">
+      <div class="container">
+        <div class="row g-4 align-items-end">
+          <div class="col-12 col-lg-7"><h1>Nosotros</h1></div>
+          <div class="col-12 col-lg-5">
+            <p class="cl-bajada mb-0">Abrimos en 2020 en un local de 40 metros. Queríamos que en Lima se tomara el mismo café que Perú exporta a las mejores cafeterías del mundo.</p>
+          </div>
         </div>
-        <img src="img/equipo.jpg" alt="Equipo de Café Lima">
+      </div>
+    </header>
+
+    <!-- ===== HISTORIA en dos columnas ===== -->
+    <section class="cl-seccion">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-12 col-md-6">
+            <img class="img-fluid" src="https://images.unsplash.com/photo-1718791985055-e1b06ef5961d?auto=format&fit=crop&w=900&q=70&h=1000" alt="Barista sirviendo una taza de café en la barra">
+          </div>
+          <div class="col-12 col-md-6">
+            <h2>Pagamos más por mejor café</h2>
+            <p>Compramos directo a tres cooperativas y les pagamos por encima del precio de bolsa cuando el lote supera los 84 puntos en catación. Así hay un motivo para cosechar solo la cereza madura.</p>
+            <p>Tostamos en Miraflores en una tostadora de 12 kilos. Cada martes sale un lote nuevo y ninguna bolsa se vende con más de tres semanas de tueste.</p>
+            <p class="mb-0">Hoy somos seis personas: dos tostadores, tres baristas y una persona que lleva las cuentas y las compras.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="sitio-seccion" style="background:#fff">
-      <div class="sitio-contenedor">
-        <h2>¿Qué nos hace distintos?</h2>
-        <div class="sitio-destacados">
-          <div><h3>Origen trazable</h3><p>Cada bolsa indica la finca, la altura y el proceso del grano.</p></div>
-          <div><h3>Tueste semanal</h3><p>Nunca servimos café con más de tres semanas de tostado.</p></div>
-          <div><h3>Comunidad</h3><p>Talleres de barismo y catas abiertas todos los sábados.</p></div>
+    <!-- ===== RECORRIDO del grano a la taza (es una secuencia real, por eso va numerado) ===== -->
+    <section class="cl-seccion cl-seccion--papel" aria-labelledby="t-recorrido">
+      <div class="container">
+        <hr class="cl-regla">
+        <div class="row g-5">
+          <div class="col-12 col-lg-4">
+            <h2 id="t-recorrido">Del grano a la taza</h2>
+            <p>Lo que pasa con el café desde que se cosecha hasta que llega a tu mesa.</p>
+          </div>
+          <div class="col-12 col-lg-8">
+            <ol class="cl-recorrido">
+              <li><h3>Cosecha</h3><p class="mb-0">Entre abril y agosto se recogen a mano las cerezas maduras, una por una.</p></li>
+              <li><h3>Proceso en la finca</h3><p class="mb-0">Se quita la pulpa y se seca el grano al sol durante 15 a 25 días, según el proceso.</p></li>
+              <li><h3>Catación</h3><p class="mb-0">Probamos muestras de cada lote en Lima. Solo compramos los que pasan los 84 puntos.</p></li>
+              <li><h3>Tueste</h3><p class="mb-0">Cada martes, en lotes de 12 kilos, con un perfil distinto para cada origen.</p></li>
+              <li><h3>Preparación</h3><p class="mb-0">Molemos al momento y preparamos con agua filtrada a 93 °C.</p></li>
+            </ol>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Video enlazado desde YouTube (no se sube al proyecto para no pesar) -->
-    <section class="sitio-seccion">
-      <div class="sitio-contenedor" style="text-align:center">
-        <h2>Del grano a la taza</h2>
-        <p><a class="sitio-boton" href="https://www.youtube.com/results?search_query=cafe+peruano+de+especialidad" target="_blank" rel="noopener">Ver videos sobre café peruano en YouTube</a></p>
+    <!-- ===== GALERÍA (plugin jQuery Magnific Popup, activado en js/galeria.js) ===== -->
+    <section class="cl-seccion" aria-labelledby="t-galeria">
+      <div class="container">
+        <h2 id="t-galeria">Un día en Café Lima</h2>
+        <p class="mb-4">Toca una foto para verla en grande.</p>
+        <div class="row g-2 g-md-3 cl-galeria">
+          <div class="col-6 col-md-4">
+            <a href="https://images.unsplash.com/photo-1551887196-72e32bfc7bf3?auto=format&fit=crop&w=1400&q=70" title="El salón de Café Lima con plantas y luz cálida">
+              <img src="https://images.unsplash.com/photo-1551887196-72e32bfc7bf3?auto=format&fit=crop&w=500&q=70&h=500" alt="El salón de Café Lima con plantas y luz cálida" loading="lazy">
+            </a>
+          </div>
+          <div class="col-6 col-md-4">
+            <a href="https://images.unsplash.com/photo-1580644043501-627f569f7e25?auto=format&fit=crop&w=1400&q=70" title="Diego en la barra preparando un pedido">
+              <img src="https://images.unsplash.com/photo-1580644043501-627f569f7e25?auto=format&fit=crop&w=500&q=70&h=500" alt="Diego en la barra preparando un pedido" loading="lazy">
+            </a>
+          </div>
+          <div class="col-6 col-md-4">
+            <a href="https://images.unsplash.com/photo-1670758611084-e216510c5433?auto=format&fit=crop&w=1400&q=70" title="Cerezas recién cosechadas en Jaén">
+              <img src="https://images.unsplash.com/photo-1670758611084-e216510c5433?auto=format&fit=crop&w=500&q=70&h=500" alt="Cerezas recién cosechadas en Jaén" loading="lazy">
+            </a>
+          </div>
+          <div class="col-6 col-md-4">
+            <a href="https://images.unsplash.com/photo-1545418314-7ce0b9b53901?auto=format&fit=crop&w=1400&q=70" title="La máquina de espresso y la pizarra del día">
+              <img src="https://images.unsplash.com/photo-1545418314-7ce0b9b53901?auto=format&fit=crop&w=500&q=70&h=500" alt="La máquina de espresso y la pizarra del día" loading="lazy">
+            </a>
+          </div>
+          <div class="col-6 col-md-4">
+            <a href="https://images.unsplash.com/photo-1609050471053-8636409f9f5b?auto=format&fit=crop&w=1400&q=70" title="Extracción de un espresso doble">
+              <img src="https://images.unsplash.com/photo-1609050471053-8636409f9f5b?auto=format&fit=crop&w=500&q=70&h=500" alt="Extracción de un espresso doble" loading="lazy">
+            </a>
+          </div>
+          <div class="col-6 col-md-4">
+            <a href="https://images.unsplash.com/photo-1669645478449-ee195cc6d5e2?auto=format&fit=crop&w=1400&q=70" title="Preparación de dos filtrados a la vez">
+              <img src="https://images.unsplash.com/photo-1669645478449-ee195cc6d5e2?auto=format&fit=crop&w=500&q=70&h=500" alt="Preparación de dos filtrados a la vez" loading="lazy">
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- ===== PIE (igual en todas las páginas) ===== -->
-  <footer class="sitio-pie">
-    <p>&copy; 2026 Café Lima — Proyecto académico PA4, Diseño y Desarrollo Web (ISIL)</p>
-    <p>Av. Larco 123, Miraflores, Lima · hola@cafelima.pe</p>
+  <!-- ===== PIE DE PÁGINA (igual en todas las páginas) ===== -->
+  <footer class="cl-pie">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-md-5">
+          <p class="cl-marca mb-2">Café Lima</p>
+          <p class="mb-0">Tostamos café peruano de Cajamarca, Junín y Cusco en pequeños lotes, cada martes, en Miraflores.</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h4>Visítanos</h4>
+          <ul>
+            <li>Calle Bolognesi 431, Miraflores</li>
+            <li>Lunes a sábado, 7:30 a 20:00</li>
+            <li>Domingo, 8:30 a 14:00</li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4">
+          <h4>Escríbenos</h4>
+          <ul>
+            <li><a href="mailto:hola@cafelima.pe">hola@cafelima.pe</a></li>
+            <li><a href="https://wa.me/51987654321">WhatsApp 987 654 321</a></li>
+            <li><a href="contacto.html">Formulario de contacto</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="my-4" style="border-color: rgba(242,242,238,.25); opacity: 1;">
+      <small>Proyecto académico de Sofía Sullón Quispe para Diseño y Desarrollo Web, ISIL 2026. Fotos de Unsplash.</small>
+    </div>
   </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <!-- 1. jQuery: se carga una sola vez y antes que cualquier plugin -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- 2. JS de Bootstrap (navbar, tabs, modal, acordeón) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

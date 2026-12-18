@@ -1,181 +1,376 @@
 /* ==========================================================
-   estilos.css — CSS propio del sitio "Café Lima"
-   Se usa en TODAS las páginas. Las clases propias llevan el
-   prefijo "sitio-" para no chocar con las de Bootstrap
-   (.container, .row, .card, .btn, .table).
+   estilos.css — Café Lima
+   Se carga DESPUÉS de bootstrap.min.css en todas las páginas.
+   Idea visual: la tipografía de los sacos de café de exportación
+   (letras de esténcil) sobre el gris de Lima.
+   Primero sobrescribo variables de Bootstrap y luego agrego
+   clases propias con el prefijo "cl-" para no chocar con BS.
    ========================================================== */
 
-/* ---------- Variables y base ---------- */
+/* ---------- 1. Paleta y variables ---------- */
 :root {
-  --cafe-oscuro: #3b2418;
-  --cafe-medio: #8a5a3b;
-  --crema: #f7efe6;
-  --acento: #d98e3f;
-  --texto: #2b211b;
-  --fuente: "Poppins", Arial, sans-serif;
+  --cl-neblina: #e4e5e1;   /* el cielo gris de Lima, fondo general */
+  --cl-papel: #f2f2ee;     /* fondo de tarjetas y formularios */
+  --cl-tinta: #2a1d17;     /* marrón espresso para el texto */
+  --cl-cereza: #a3192e;    /* rojo de cereza madura, solo para acentos */
+  --cl-hoja: #2f4a35;      /* verde de la planta de café */
+  --cl-yute: #c9a878;      /* color del saco de yute */
+  --cl-linea: rgba(42, 29, 23, .22);
+
+  --cl-estencil: "Big Shoulders Stencil Display", Impact, sans-serif;
+  --cl-texto: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+
+  /* Variables de Bootstrap 5.3 que reemplazo */
+  --bs-body-bg: var(--cl-neblina);
+  --bs-body-color: var(--cl-tinta);
+  --bs-body-font-family: var(--cl-texto);
+  --bs-body-font-size: 1.0625rem;
+  --bs-body-line-height: 1.6;
+  --bs-border-color: var(--cl-linea);
+  --bs-border-radius: 2px;
+  --bs-border-radius-lg: 3px;
+  --bs-link-color-rgb: 163, 25, 46;
+  --bs-link-hover-color-rgb: 42, 29, 23;
+  --bs-emphasis-color: var(--cl-tinta);
 }
 
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: var(--fuente);
-  color: var(--texto);
-  background: var(--crema);
-  line-height: 1.6;
+/* ---------- 2. Tipografía ---------- */
+h1, h2, h3, .cl-estencil {
+  font-family: var(--cl-estencil);
+  font-weight: 800;
+  line-height: .95;
+  letter-spacing: .01em;
+  color: var(--cl-tinta);
 }
 
-img { max-width: 100%; display: block; }
+h1 { font-size: clamp(3rem, 8vw, 6.5rem); }
+h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin-bottom: 1rem; }
+h3 { font-size: 1.9rem; }
 
-h1, h2, h3 { font-family: var(--fuente); color: var(--cafe-oscuro); }
-
-/* ---------- Contenedor propio ---------- */
-.sitio-contenedor {
-  width: 90%;
-  max-width: 1100px;
-  margin: 0 auto;
+h4, h5 {
+  font-family: var(--cl-texto);
+  font-weight: 600;
+  font-size: 1.1rem;
 }
 
-/* ---------- Cabecera y menú (igual en todas las páginas) ---------- */
-.sitio-cabecera {
-  background: var(--cafe-oscuro);
-  color: var(--crema);
-  padding: 14px 0;
+.cl-bajada {               /* párrafo que acompaña a un título */
+  font-size: 1.2rem;
+  max-width: 36em;
 }
 
-.sitio-cabecera .sitio-contenedor {
+.cl-precio {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+::selection { background: var(--cl-yute); color: var(--cl-tinta); }
+
+/* ---------- 3. Navbar (igual en todas las páginas) ---------- */
+.cl-nav {
+  background: var(--cl-tinta);
+  --bs-navbar-color: rgba(242, 242, 238, .78);
+  --bs-navbar-hover-color: #fff;
+  --bs-navbar-active-color: #fff;
+  --bs-navbar-toggler-border-color: rgba(242, 242, 238, .4);
+  --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(242,242,238,.9)' stroke-linecap='round' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.cl-marca {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
+  gap: .6rem;
+  color: var(--cl-papel);
+  font-family: var(--cl-estencil);
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1;
 }
 
-.sitio-logo {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--crema);
-  text-decoration: none;
-}
+.cl-marca:hover { color: #fff; }
 
-.sitio-logo span { color: var(--acento); }
+.cl-marca img { width: 42px; height: 42px; filter: invert(1); }
 
-.sitio-menu ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  gap: 22px;
-  flex-wrap: wrap;
-}
-
-.sitio-menu a {
-  color: var(--crema);
-  text-decoration: none;
+.cl-nav .nav-link {
   font-weight: 500;
-  padding-bottom: 3px;
+  padding: .4rem .2rem;
+  margin: 0 .7rem;
   border-bottom: 2px solid transparent;
 }
 
-.sitio-menu a:hover,
-.sitio-menu a.activo {
-  border-bottom-color: var(--acento);
-  color: var(--crema);
+.cl-nav .nav-link.active { border-bottom-color: var(--cl-yute); }
+
+/* ---------- 4. Botones ---------- */
+.btn {
+  --bs-btn-font-weight: 600;
+  --bs-btn-padding-x: 1.3rem;
+  --bs-btn-padding-y: .6rem;
+  border-width: 2px;
 }
 
-/* ---------- Secciones ---------- */
-.sitio-seccion { padding: 50px 0; }
-
-.sitio-seccion h2 { font-size: 1.9rem; margin-top: 0; }
-
-.sitio-intro {
-  text-align: center;
-  max-width: 700px;
-  margin: 0 auto 30px;
+.btn-cl {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--cl-cereza);
+  --bs-btn-border-color: var(--cl-cereza);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #84121f;
+  --bs-btn-hover-border-color: #84121f;
+  --bs-btn-active-bg: #6d0f1a;
+  --bs-btn-active-border-color: #6d0f1a;
+  --bs-btn-focus-shadow-rgb: 163, 25, 46;
 }
 
-/* ---------- Slider (bxSlider) ---------- */
-.sitio-slider-caja { max-width: 1100px; margin: 30px auto 0; }
-
-.bx-wrapper { border: none !important; box-shadow: none !important; background: transparent !important; }
-
-/* ---------- Bloques destacados (portada) ---------- */
-.sitio-destacados {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 24px;
+.btn-cl-linea {
+  --bs-btn-color: var(--cl-tinta);
+  --bs-btn-border-color: var(--cl-tinta);
+  --bs-btn-hover-color: var(--cl-papel);
+  --bs-btn-hover-bg: var(--cl-tinta);
+  --bs-btn-hover-border-color: var(--cl-tinta);
+  --bs-btn-active-bg: var(--cl-tinta);
+  --bs-btn-active-color: var(--cl-papel);
 }
 
-.sitio-destacado {
-  background: #fff;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, .08);
-}
+:focus-visible { outline: 3px solid var(--cl-cereza); outline-offset: 2px; }
 
-.sitio-destacado div { padding: 16px 20px; }
+/* ---------- 5. Portada: slider bxSlider ---------- */
+.cl-portada { background: var(--cl-tinta); }
 
-/* ---------- Nosotros ---------- */
-.sitio-dos-columnas {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  align-items: center;
-}
-
-/* ---------- Botón propio ---------- */
-.sitio-boton {
-  display: inline-block;
-  background: var(--acento);
-  color: #fff;
-  border: none;
-  padding: 10px 22px;
-  border-radius: 25px;
-  font-family: var(--fuente);
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.sitio-boton:hover { background: var(--cafe-medio); }
-
-/* ---------- Formulario de contacto ---------- */
-.sitio-formulario {
-  max-width: 560px;
+.cl-portada .bx-wrapper {
   margin: 0 auto;
-  background: #fff;
-  padding: 28px;
-  border-radius: 12px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, .08);
+  border: 0;
+  box-shadow: none;
+  background: transparent;
 }
 
-.sitio-formulario label { display: block; font-weight: 600; margin-top: 14px; }
+.cl-slide { position: relative; }
 
-.sitio-formulario input,
-.sitio-formulario textarea {
+.cl-slide img {
   width: 100%;
-  padding: 10px;
-  margin-top: 6px;
-  border: 1px solid #ccb8a6;
-  border-radius: 8px;
-  font-family: var(--fuente);
+  height: clamp(340px, 62vh, 620px);
+  object-fit: cover;
+  opacity: .82;
 }
 
-.sitio-formulario .sitio-boton { margin-top: 20px; }
-
-/* ---------- Pie (igual en todas las páginas) ---------- */
-.sitio-pie {
-  background: var(--cafe-oscuro);
-  color: var(--crema);
-  text-align: center;
-  padding: 24px 0;
-  font-size: .9rem;
+.cl-slide figcaption {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  padding: 2rem 0 3.2rem;
+  background: linear-gradient(to top, rgba(42, 29, 23, .85), transparent);
+  color: var(--cl-papel);
 }
 
-.sitio-pie p { margin: 4px 0; }
+.cl-slide figcaption p { font-size: 1.15rem; max-width: 30em; margin: 0; }
 
-/* ---------- Responsive ---------- */
-@media (max-width: 768px) {
-  .sitio-dos-columnas { grid-template-columns: 1fr; }
-  .sitio-cabecera .sitio-contenedor { flex-direction: column; }
+.cl-slide .cl-estencil {
+  color: var(--cl-papel);
+  font-size: clamp(2.6rem, 7vw, 5.5rem);
+  display: block;
+  margin-bottom: .6rem;
+}
+
+/* Puntos y flechas del slider con los colores del sitio */
+.cl-portada .bx-wrapper .bx-pager { bottom: 14px; padding: 0; }
+.cl-portada .bx-wrapper .bx-pager.bx-default-pager a {
+  background: rgba(242, 242, 238, .45);
+  width: 26px; height: 4px; border-radius: 0;
+}
+.cl-portada .bx-wrapper .bx-pager.bx-default-pager a.active,
+.cl-portada .bx-wrapper .bx-pager.bx-default-pager a:hover { background: var(--cl-yute); }
+
+/* ---------- 6. Estampas de origen (como el sello de un saco) ---------- */
+.cl-estampa {
+  border: 3px solid var(--cl-tinta);
+  outline: 1px solid var(--cl-tinta);
+  outline-offset: -9px;
+  padding: 1.6rem 1.5rem 1.4rem;
+  height: 100%;
+  background: transparent;
+}
+
+.cl-estampa h3 { font-size: 2.6rem; margin-bottom: .2rem; }
+
+.cl-estampa dl { margin: 1rem 0 0; display: grid; grid-template-columns: auto 1fr; gap: .15rem 1rem; }
+.cl-estampa dt { font-weight: 400; color: rgba(42, 29, 23, .7); }
+.cl-estampa dd { margin: 0; font-weight: 600; }
+
+/* La segunda estampa va un poco girada, como un sello puesto a mano */
+.cl-estampa--girada { transform: rotate(-1.2deg); }
+
+/* ---------- 7. Cards de Bootstrap ---------- */
+.card {
+  --bs-card-bg: var(--cl-papel);
+  --bs-card-border-color: transparent;
+  --bs-card-border-radius: 0;
+  --bs-card-inner-border-radius: 0;
+}
+
+.card-img-top { aspect-ratio: 4 / 3; object-fit: cover; }
+
+.card .card-title { font-family: var(--cl-estencil); font-weight: 800; font-size: 2rem; margin-bottom: .3rem; }
+
+.cl-card-ancha .card-img-top { aspect-ratio: auto; height: 100%; min-height: 280px; }
+
+/* ---------- 8. Secciones ---------- */
+.cl-seccion { padding: 4.5rem 0; }
+
+.cl-seccion--papel { background: var(--cl-papel); }
+
+.cl-seccion--hoja { background: var(--cl-hoja); color: var(--cl-papel); }
+.cl-seccion--hoja h2, .cl-seccion--hoja h3 { color: var(--cl-papel); }
+
+.cl-regla { border: 0; border-top: 2px solid var(--cl-tinta); opacity: 1; margin: 0 0 1.5rem; }
+
+/* Cabecera interna de cada página (no portada) */
+.cl-cabecera-pagina { padding: 4rem 0 2.5rem; border-bottom: 2px solid var(--cl-tinta); }
+
+/* ---------- 9. Carta: tabs y lista con puntos guía ---------- */
+.cl-tabs {
+  --bs-nav-tabs-border-color: var(--cl-tinta);
+  --bs-nav-tabs-border-width: 2px;
+  --bs-nav-tabs-link-active-bg: var(--cl-tinta);
+  --bs-nav-tabs-link-active-color: var(--cl-papel);
+  --bs-nav-tabs-link-active-border-color: var(--cl-tinta);
+  --bs-nav-link-color: var(--cl-tinta);
+  --bs-nav-link-hover-color: var(--cl-cereza);
+  --bs-nav-tabs-border-radius: 0;
+  gap: .25rem;
+}
+
+.cl-tabs .nav-link { font-family: var(--cl-estencil); font-weight: 800; font-size: 1.5rem; padding: .4rem 1.1rem; }
+
+.cl-menu { list-style: none; padding: 0; margin: 0; }
+
+.cl-menu li { padding: 1rem 0; border-bottom: 1px solid var(--cl-linea); }
+
+.cl-menu .cl-plato {
+  display: flex;
+  align-items: baseline;
+  gap: .5rem;
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+
+/* puntos guía entre el nombre y el precio, como en una carta impresa */
+.cl-menu .cl-plato::after {
+  content: "";
+  order: 1;
+  flex: 1;
+  border-bottom: 2px dotted var(--cl-linea);
+  transform: translateY(-.3em);
+}
+.cl-menu .cl-precio { order: 2; }
+
+.cl-menu p { margin: .2rem 0 0; color: rgba(42, 29, 23, .78); max-width: 34em; }
+
+.badge.cl-badge { background: var(--cl-hoja); font-weight: 500; border-radius: 0; vertical-align: middle; }
+
+/* ---------- 10. Tabla, acordeón, modal ---------- */
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-striped-bg: rgba(201, 168, 120, .18);
+  --bs-table-hover-bg: rgba(201, 168, 120, .32);
+  --bs-table-color: var(--cl-tinta);
+}
+.table thead th { border-bottom: 2px solid var(--cl-tinta); font-weight: 600; }
+
+.accordion {
+  --bs-accordion-bg: transparent;
+  --bs-accordion-border-color: var(--cl-linea);
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 3px rgba(163, 25, 46, .35);
+  --bs-accordion-active-bg: var(--cl-papel);
+  --bs-accordion-active-color: var(--cl-tinta);
+  --bs-accordion-border-radius: 0;
+  --bs-accordion-inner-border-radius: 0;
+}
+.accordion-button { font-weight: 600; }
+
+.modal { --bs-modal-bg: var(--cl-papel); --bs-modal-border-radius: 0; }
+.modal-title { font-family: var(--cl-estencil); font-weight: 800; font-size: 2.2rem; }
+
+/* ---------- 11. Nosotros: recorrido y galería ---------- */
+.cl-recorrido { counter-reset: paso; list-style: none; padding: 0; margin: 0; }
+
+.cl-recorrido li {
+  counter-increment: paso;
+  position: relative;
+  padding: 0 0 1.8rem 4rem;
+  border-left: 2px solid var(--cl-yute);
+  margin-left: 1.2rem;
+}
+
+.cl-recorrido li:last-child { border-left-color: transparent; padding-bottom: 0; }
+
+.cl-recorrido li::before {
+  content: counter(paso);
+  position: absolute;
+  left: -1.3rem;
+  top: -.2rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  display: grid;
+  place-items: center;
+  background: var(--cl-hoja);
+  color: var(--cl-papel);
+  font-family: var(--cl-estencil);
+  font-weight: 800;
+  font-size: 1.4rem;
+}
+
+.cl-recorrido h3 { font-size: 1.8rem; margin-bottom: .3rem; }
+
+.cl-galeria a { display: block; overflow: hidden; }
+.cl-galeria img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform .4s ease; }
+.cl-galeria a:hover img { transform: scale(1.04); }
+
+/* Lightbox de Magnific Popup con el fondo del sitio */
+.mfp-bg { background: var(--cl-tinta); opacity: .94; }
+.mfp-title { font-family: var(--cl-texto); font-size: 1rem; }
+
+/* ---------- 12. Contacto ---------- */
+.cl-formulario { background: var(--cl-papel); padding: 2rem; }
+
+.form-control, .form-select {
+  background-color: #fff;
+  border: 1px solid var(--cl-linea);
+  border-bottom: 2px solid var(--cl-tinta);
+  border-radius: 0;
+  padding: .7rem .8rem;
+}
+.form-control:focus, .form-select:focus { border-color: var(--cl-cereza); box-shadow: 0 0 0 3px rgba(163, 25, 46, .2); }
+.form-label { font-weight: 600; }
+
+.cl-horario { list-style: none; padding: 0; }
+.cl-horario li { display: flex; justify-content: space-between; padding: .55rem 0; border-bottom: 1px solid rgba(242, 242, 238, .25); }
+
+.cl-mapa { border: 0; width: 100%; height: 320px; filter: grayscale(.6) contrast(1.05); }
+
+/* SweetAlert2 con la tipografía del sitio */
+.swal2-popup { font-family: var(--cl-texto); border-radius: 0; background: var(--cl-papel); color: var(--cl-tinta); }
+.swal2-title { font-family: var(--cl-estencil); font-weight: 800; font-size: 2.2rem; color: var(--cl-tinta); }
+
+/* ---------- 13. Pie de página (igual en todas las páginas) ---------- */
+.cl-pie { background: var(--cl-tinta); color: rgba(242, 242, 238, .8); padding: 3.5rem 0 2rem; font-size: .95rem; }
+.cl-pie a { color: var(--cl-papel); text-decoration-color: var(--cl-yute); }
+.cl-pie .cl-marca { font-size: 2.4rem; }
+.cl-pie h4 { color: var(--cl-papel); font-size: 1rem; }
+.cl-pie ul { list-style: none; padding: 0; margin: 0; }
+.cl-pie li { margin-bottom: .35rem; }
+.cl-pie small { color: rgba(242, 242, 238, .55); }
+
+/* ---------- 14. Ajustes responsive ---------- */
+@media (max-width: 991.98px) {
+  .cl-nav .navbar-collapse { padding: 1rem 0 .5rem; }
+  .cl-nav .nav-link { margin: 0; }
+}
+
+@media (max-width: 575.98px) {
+  .cl-seccion { padding: 3rem 0; }
+  .cl-estampa--girada { transform: none; }
+  .cl-formulario { padding: 1.3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-galeria img { transition: none; }
 }

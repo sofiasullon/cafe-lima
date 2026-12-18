@@ -2,62 +2,163 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contacto | Café Lima</title>
-  <!-- Fuente del sitio -->
+  <meta name="description" content="Reserva una cata o escribe a Café Lima en Miraflores.">
+  <link rel="icon" href="img/sello.svg" type="image/svg+xml">
+  <!-- Fuentes: esténcil para títulos y Libre Franklin para el texto -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- CSS propio del sitio -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;800&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- 1. Bootstrap 5.3 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- 2. CSS propio (siempre después de Bootstrap) -->
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-  <!-- ===== CABECERA Y MENÚ (iguales en todas las páginas) ===== -->
-  <header class="sitio-cabecera">
-    <div class="sitio-contenedor">
-      <a href="index.html" class="sitio-logo">Café <span>Lima</span></a>
-      <nav class="sitio-menu">
-        <ul>
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="nosotros.html">Nosotros</a></li>
-        <li><a href="carta.html">Carta</a></li>
-        <li><a href="contacto.html" class="activo">Contacto</a></li>
+  <!-- ===== NAVBAR responsive (igual en todas las páginas) ===== -->
+  <nav class="navbar navbar-expand-lg cl-nav sticky-top" aria-label="Menú principal">
+    <div class="container">
+      <a class="navbar-brand cl-marca" href="index.html">
+        <img src="img/sello.svg" alt="" width="42" height="42">Café Lima
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+              aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+          <li class="nav-item"><a class="nav-link" href="carta.html">Carta</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="contacto.html">Contacto</a></li>
         </ul>
-      </nav>
+        <a class="btn btn-cl ms-lg-3 mt-2 mt-lg-0" href="contacto.html#reserva">Reservar una cata</a>
+      </div>
     </div>
-  </header>
+  </nav>
 
   <main>
-    <section class="sitio-seccion">
-      <div class="sitio-contenedor">
-        <div class="sitio-intro">
-          <h1>Contáctanos</h1>
-          <p>¿Quieres reservar una cata o hacer un pedido para tu oficina? Escríbenos.</p>
+    <header class="cl-cabecera-pagina">
+      <div class="container">
+        <div class="row g-4 align-items-end">
+          <div class="col-12 col-lg-7"><h1>Contacto</h1></div>
+          <div class="col-12 col-lg-5">
+            <p class="cl-bajada mb-0">Reserva un lugar en la cata del sábado, pide café para tu oficina o pregúntanos lo que quieras.</p>
+          </div>
         </div>
-        <!-- Al enviar, SweetAlert2 muestra la confirmación (ver js/main.js) -->
-        <form id="form-contacto" class="sitio-formulario" novalidate>
-          <label for="nombre">Nombre</label>
-          <input type="text" id="nombre" placeholder="Tu nombre">
-          <label for="correo">Correo</label>
-          <input type="email" id="correo" placeholder="tucorreo@ejemplo.com">
-          <label for="mensaje">Mensaje</label>
-          <textarea id="mensaje" rows="5" placeholder="Cuéntanos qué necesitas"></textarea>
-          <button type="submit" class="sitio-boton">Enviar mensaje</button>
-        </form>
+      </div>
+    </header>
+
+    <section class="cl-seccion" id="reserva">
+      <div class="container">
+        <div class="row g-5">
+          <!-- ===== FORMULARIO con validación de Bootstrap + alerta SweetAlert2 (js/contacto.js) ===== -->
+          <div class="col-12 col-lg-7">
+            <form id="form-contacto" class="cl-formulario needs-validation" novalidate>
+              <h2 class="h3 mb-3">Escríbenos</h2>
+              <div class="row g-3">
+                <div class="col-12 col-sm-6">
+                  <label for="nombre" class="form-label">Nombre</label>
+                  <input type="text" class="form-control" id="nombre" name="nombre" autocomplete="name" required minlength="2">
+                  <div class="invalid-feedback">Escribe tu nombre.</div>
+                </div>
+                <div class="col-12 col-sm-6">
+                  <label for="correo" class="form-label">Correo</label>
+                  <input type="email" class="form-control" id="correo" name="correo" autocomplete="email" required>
+                  <div class="invalid-feedback">Escribe un correo válido, por ejemplo ana@gmail.com.</div>
+                </div>
+                <div class="col-12 col-sm-6">
+                  <label for="motivo" class="form-label">Motivo</label>
+                  <select class="form-select" id="motivo" name="motivo" required>
+                    <option value="" selected disabled>Elige una opción</option>
+                    <option>Reservar la cata del sábado</option>
+                    <option>Café para mi oficina</option>
+                    <option>Comprar bolsas de grano</option>
+                    <option>Otro motivo</option>
+                  </select>
+                  <div class="invalid-feedback">Elige el motivo de tu mensaje.</div>
+                </div>
+                <div class="col-12 col-sm-6">
+                  <label for="personas" class="form-label">Personas <span class="fw-normal">(solo para la cata)</span></label>
+                  <input type="number" class="form-control" id="personas" name="personas" min="1" max="8" value="1">
+                  <div class="invalid-feedback">La cata es para 1 a 8 personas.</div>
+                </div>
+                <div class="col-12">
+                  <label for="mensaje" class="form-label">Mensaje</label>
+                  <textarea class="form-control" id="mensaje" name="mensaje" rows="5" required minlength="10"></textarea>
+                  <div class="invalid-feedback">Cuéntanos un poco más (mínimo 10 caracteres).</div>
+                </div>
+                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="acepto" required>
+                    <label class="form-check-label" for="acepto">Acepto que usen mis datos solo para responder este mensaje.</label>
+                    <div class="invalid-feedback">Necesitamos tu permiso para responderte.</div>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-cl btn-lg">Enviar mensaje</button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- ===== DATOS Y HORARIO ===== -->
+          <div class="col-12 col-lg-5">
+            <div class="cl-seccion--hoja p-4 mb-4">
+              <h2 class="h3">Horario</h2>
+              <ul class="cl-horario mb-0">
+                <li><span>Lunes a viernes</span><span>7:30 a 20:00</span></li>
+                <li><span>Sábado</span><span>8:00 a 20:00</span></li>
+                <li><span>Domingo</span><span>8:30 a 14:00</span></li>
+                <li><span>Cata abierta</span><span>Sábados 11:00</span></li>
+              </ul>
+            </div>
+            <p class="mb-1"><strong>Calle Bolognesi 431, Miraflores</strong></p>
+            <p>A dos cuadras del parque Kennedy. Hay estacionamiento para bicicletas en la puerta.</p>
+            <iframe class="cl-mapa" title="Mapa de ubicación de Café Lima en Miraflores"
+              src="https://www.google.com/maps?q=Parque+Kennedy+Miraflores+Lima&output=embed" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- ===== PIE (igual en todas las páginas) ===== -->
-  <footer class="sitio-pie">
-    <p>&copy; 2026 Café Lima — Proyecto académico PA4, Diseño y Desarrollo Web (ISIL)</p>
-    <p>Av. Larco 123, Miraflores, Lima · hola@cafelima.pe</p>
+  <!-- ===== PIE DE PÁGINA (igual en todas las páginas) ===== -->
+  <footer class="cl-pie">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-md-5">
+          <p class="cl-marca mb-2">Café Lima</p>
+          <p class="mb-0">Tostamos café peruano de Cajamarca, Junín y Cusco en pequeños lotes, cada martes, en Miraflores.</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h4>Visítanos</h4>
+          <ul>
+            <li>Calle Bolognesi 431, Miraflores</li>
+            <li>Lunes a sábado, 7:30 a 20:00</li>
+            <li>Domingo, 8:30 a 14:00</li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4">
+          <h4>Escríbenos</h4>
+          <ul>
+            <li><a href="mailto:hola@cafelima.pe">hola@cafelima.pe</a></li>
+            <li><a href="https://wa.me/51987654321">WhatsApp 987 654 321</a></li>
+            <li><a href="contacto.html">Formulario de contacto</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="my-4" style="border-color: rgba(242,242,238,.25); opacity: 1;">
+      <small>Proyecto académico de Sofía Sullón Quispe para Diseño y Desarrollo Web, ISIL 2026. Fotos de Unsplash.</small>
+    </div>
   </footer>
 
-  <!-- 1° jQuery (siempre antes que cualquier plugin) -->
+  <!-- ===== SCRIPTS ===== -->
+  <!-- 1. jQuery: se carga una sola vez y antes que cualquier plugin -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <!-- 2° Plugin SweetAlert2 -->
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <!-- 3° JS propio -->
-  <script src="js/main.js"></script>
+  <!-- 2. JS de Bootstrap (navbar, tabs, modal, acordeón) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
