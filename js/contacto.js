@@ -30,7 +30,8 @@ $(document).ready(function () {
         title: 'Falta completar',
         text: 'Revisa los campos marcados en rojo.',
         confirmButtonText: 'Revisar',
-        confirmButtonColor: '#a3192e'
+        confirmButtonColor: '#a3192e',
+        iconColor: '#c9a878'
       });
       return;
     }
@@ -48,7 +49,8 @@ $(document).ready(function () {
       title: 'Mensaje enviado, ' + nombre,
       text: texto,
       confirmButtonText: 'Listo',
-      confirmButtonColor: '#a3192e'
+      confirmButtonColor: '#a3192e',
+        iconColor: '#2f4a35'
     });
 
     // Limpio el formulario y quito los colores de validación
